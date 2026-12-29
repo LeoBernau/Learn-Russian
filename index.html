@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кириллица — Академie</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap');
+:root{--ink:#243052;--muted:#7582a5;--blue:#4778ed;--blue2:#315bd0;--purple:#8d68ed;--yellow:#ffc94f;--mint:#55d7ae;--pink:#ff8caa;--paper:#fff;--bg:#f1f5ff;--line:#e4eafb;--shadow:0 12px 30px #435b9820}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf1ff,#f7f8ff 48%,#f0f5ff);font-family:Nunito,system-ui,sans-serif;color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}button:disabled{opacity:.5;cursor:not-allowed}
+.app{max-width:1120px;margin:auto;padding:18px 20px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:1000;font-size:1.12rem;letter-spacing:.02em}.logo-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#648fff,#795ee8);display:grid;place-items:center;color:white;font-size:1.5rem;box-shadow:0 6px 0 #344fa8}
+.profile{display:flex;align-items:center;gap:9px;background:#fff;padding:8px 13px;border-radius:16px;box-shadow:var(--shadow);font-weight:900}.avatar{width:32px;height:32px;border-radius:11px;background:#ffe5a1;display:grid;place-items:center}
+.resources{display:flex;gap:8px;flex-wrap:wrap}.resource{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:900;box-shadow:0 4px 12px #435b9810}
+.hero{margin:26px 0 18px;background:linear-gradient(112deg,#416fe4,#765ee4);border-radius:28px;padding:27px 30px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 12px 0 #314eaa,0 20px 35px #506bc52b;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#ffffff12;right:13%;top:-120px}.hero h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.04;margin:0 0 8px;font-weight:1000}.hero p{margin:0;color:#e5eaff;font-weight:700}.mascot{font-size:5.2rem;filter:drop-shadow(0 8px 0 #283e8b44);animation:float 3s ease-in-out infinite;z-index:1}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+.nav{display:flex;gap:8px;overflow:auto;padding:4px 1px 12px}.nav button{white-space:nowrap;padding:11px 16px;border-radius:14px;background:#fff;color:#657394;font-weight:900;border:1px solid var(--line);transition:.2s}.nav button.active{background:#273c77;color:white;border-color:#273c77;box-shadow:0 5px 0 #192a59}
+.panel{display:none;animation:appear .35s ease}.panel.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 2px}.section-head h2{margin:0;font-size:1.55rem;font-weight:1000}.section-head p{margin:2px 0 0;color:var(--muted);font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.level{min-height:150px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:22px;padding:17px;box-shadow:0 6px 0 #dce5fa;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden;color:var(--ink)}
+.level:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 10px 0 #dce5fa}.level:active:not(:disabled){transform:translateY(2px);box-shadow:0 3px 0 #dce5fa}
+.level .ico{font-size:2.1rem}.level b{display:block;font-size:1.05rem;margin:6px 0 2px}.level small{color:var(--muted);font-weight:700}.level .status{position:absolute;right:13px;top:13px;font-size:.85rem}
+.level.done{border-color:#b8eedc;background:linear-gradient(145deg,#fff,#effff8)}.level.locked{filter:grayscale(.4);background:#f8faff}
+.endless-card{margin-top:17px;background:linear-gradient(120deg,#fff2ce,#fff);border:1px solid #ffe3a1;display:flex;align-items:center;justify-content:space-between;gap:18px}.endless-card h3{margin:0;font-size:1.3rem}.endless-card p{color:#7d6a43;margin:4px 0 0;font-weight:700}
+.btn{padding:12px 18px;border-radius:14px;font-weight:1000;transition:.18s;box-shadow:0 5px 0 #284aa9;background:var(--blue);color:white}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #284aa9}.btn.gold{background:#ffbf3e;color:#543a00;box-shadow:0 5px 0 #d4931f}.btn.purple{background:#8c68e9;box-shadow:0 5px 0 #6042b3}.btn.soft{background:#edf2ff;color:#3e5eaf;box-shadow:none;border:1px solid #dce5ff}
+.gamebox{max-width:760px;margin:12px auto}.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.pill{padding:7px 12px;border-radius:99px;background:#edf2ff;color:#4665b5;font-size:.85rem;font-weight:1000}.bar{height:12px;background:#e9eefb;border-radius:99px;overflow:hidden;margin:16px 0}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#50d4ac,#6b9cff);border-radius:99px;transition:width .4s}
+.question{font-size:clamp(2rem,7vw,3.2rem);font-weight:1000;text-align:center;margin:24px 0 5px}.prompt{text-align:center;color:var(--muted);font-weight:800;margin-bottom:20px}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.answer{background:#f6f8ff;border:2px solid #e2e9fb;border-radius:16px;padding:15px 10px;font-size:1.08rem;font-weight:900;color:#34446c;min-height:62px;transition:.15s}.answer:hover:not(:disabled){background:#edf2ff;border-color:#8ba8fa;transform:translateY(-2px)}.answer.good{background:#e8fff5;border-color:#50c99d;color:#167e5a}.answer.bad{background:#fff0f2;border-color:#ff91a4;color:#a33a52}
+.feedback{text-align:center;min-height:32px;font-weight:1000;margin:17px 0 5px}.game-actions{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.boss-banner{background:linear-gradient(110deg,#3b326f,#7356c8);color:white;border-radius:18px;padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.boss-banner small{color:#e4dcff}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.shop-item{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:0 6px 0 #dce5fa;display:flex;flex-direction:column;gap:9px}.shop-item .art{font-size:2.7rem;background:#f3f5ff;border-radius:16px;text-align:center;padding:15px}.shop-item h3{margin:0}.shop-item p{margin:0;color:var(--muted);font-size:.9rem;font-weight:700;flex:1}.price{font-weight:1000;color:#b47a00}.shop-item button{width:100%}
+.reward-list{display:grid;gap:10px}.reward{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);padding:13px;border-radius:16px}.reward .art{font-size:1.8rem}.reward p{margin:0;color:var(--muted);font-size:.88rem;font-weight:700}.reward b{display:block}
+.empty{text-align:center;padding:25px;color:var(--muted);font-weight:800}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,25px);background:#263b72;color:white;padding:13px 20px;border-radius:14px;font-weight:900;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-bg{position:fixed;inset:0;background:#15244899;display:none;place-items:center;padding:18px;z-index:20}.modal-bg.show{display:grid}.modal{max-width:440px;width:100%;background:#fff;border-radius:24px;padding:24px;text-align:center;box-shadow:0 25px 80px #101a3c55;animation:pop .25s ease}@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}.modal .big{font-size:4rem}
+@media(max-width:760px){.map,.shop-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:22px}.mascot{font-size:4rem}}
+@media(max-width:520px){.app{padding:13px 12px 40px}.map,.shop-grid{grid-template-columns:1fr 1fr;gap:9px}.level{padding:13px;min-height:140px}.card{padding:15px}.answers{grid-template-columns:1fr}.endless-card{align-items:flex-start;flex-direction:column}.hero{border-radius:22px}.mascot{font-size:3.2rem}}
+</style></head>
+<body><main class="app">
+<header class="topbar"><div class="logo"><div class="logo-mark">Я</div> КИРИЛЛИЦА <span style="color:#8c68e9">АКАДЕМИЯ</span></div><div class="resources"><div class="resource">🪙 <span id="coins">0</span></div><div class="resource">⭐ <span id="xp">0</span> XP</div><div class="profile"><span class="avatar">🐧</span> Lernender</div></div></header>
+<section class="hero"><div><div style="font-weight:1000;color:#ffe18b;letter-spacing:.12em;font-size:.8rem">DEINE SPRACH-MISSION</div><h1>Привет!<br>Bereit für dein nächstes Level?</h1><p>Trainiere, besiege Bosse und sammle seltene Belohnungen.</p></div><div class="mascot">🐧</div></section>
+<nav class="nav"><button class="active" data-tab="world">🗺️ Lernwelt</button><button data-tab="endless">♾️ Endlos-Modus</button><button data-tab="shop">🎁 Belohnungs-Shop</button><button data-tab="collection">🏆 Sammlung</button></nav>
+<section id="world" class="panel active">
+ <div class="section-head"><div><h2>Deine Lernwelt</h2><p>Schritt für Schritt zum Russisch-Champion.</p></div><span class="pill" id="completed">0 / 6 gemeistert</span></div>
+ <div class="map" id="levelMap"></div>
+ <div class="card endless-card"><div><h3>♾️ Die endlose Prüfung</h3><p>Wie weit kommst du? Schlage deinen persönlichen Rekord und verdiene Münzen!</p></div><button class="btn gold" onclick="startEndless()">Jetzt spielen →</button></div>
+</section>
+<section id="endless" class="panel">
+ <div class="section-head"><div><h2>Endlos-Modus</h2><p>Eine Frage nach der anderen. Keine letzte Runde.</p></div></div>
+ <div class="card" style="display:flex;gap:20px;align-items:center;justify-content:space-around;flex-wrap:wrap;text-align:center"><div><div style="font-size:2.5rem">🔥</div><b>Aktuelle Serie</b><div style="font-size:1.7rem;font-weight:1000" id="bestRun">0</div></div><div><div style="font-size:2.5rem">🏅</div><b>Dein Highscore</b><div style="font-size:1.7rem;font-weight:1000" id="highscore">0</div></div><div><div style="font-size:2.5rem">🪙</div><b>Rekord-Belohnung</b><div style="font-size:1.7rem;font-weight:1000">+50</div></div></div>
+ <div class="card" style="margin-top:14px"><h3>So funktioniert's</h3><p style="color:var(--muted);font-weight:700">Jede richtige Antwort erhöht deine Serie. Ein Fehler beendet den Lauf. Nur wenn du deinen alten Highscore übertriffst, bekommst du die Rekord-Belohnung von 50 Münzen. Zusätzlich erhältst du für richtige Antworten kleine Münzbeträge.</p><button class="btn gold" onclick="startEndless()">♾️ Endlos starten</button></div>
+</section>
+<section id="shop" class="panel">
+ <div class="section-head"><div><h2>Belohnungs-Shop</h2><p>Seltene Sammlerstücke kosten richtig viele Münzen.</p></div><span class="pill">🪙 <span id="shopCoins">0</span> Münzen</span></div>
+ <div class="shop-grid" id="shopGrid"></div>
+ <p style="color:var(--muted);font-size:.85rem;font-weight:700;margin:14px 4px">Die Shop-Gegenstände sind digitale Sammler-Belohnungen. Nach dem Kauf kannst du dein persönliches Zertifikat bzw. Abzeichen herunterladen.</p>
+</section>
+<section id="collection" class="panel">
+ <div class="section-head"><div><h2>Deine Sammlung</h2><p>Alles, was du dir bereits verdient hast.</p></div></div>
+ <div class="card"><h3>🏅 Erfolge</h3><div id="achievements" class="reward-list"></div></div>
+ <div class="card" style="margin-top:14px"><h3>🎁 Deine Shop-Käufe</h3><div id="owned" class="reward-list"></div></div>
+</section>
+<section id="game" class="panel">
+ <div class="gamebox card">
+  <div id="bossBanner" class="boss-banner" style="display:none"><div><b id="bossName">ZWISCHENBOSS</b><br><small>Besiege ihn für eine besondere Belohnung!</small></div><div style="font-size:2rem">🐉</div></div>
+  <div class="game-top"><span class="pill" id="modeTag">LEVEL 1</span><b id="counter">Frage 1</b></div><div class="bar"><i id="gameBar"></i></div>
+  <div class="question" id="question">А</div><div class="prompt" id="prompt">Welcher Laut passt?</div>
+  <div class="answers" id="answers"></div><div class="feedback" id="feedback"></div>
+  <div class="game-actions"><button class="btn soft" onclick="leaveGame()">← Zurück</button><button class="btn" id="next" disabled onclick="nextQuestion()">Weiter →</button></div>
+ </div>
+</section>
+</main><div class="toast" id="toast"></div><div class="modal-bg" id="modal"><div class="modal"><div class="big" id="modalIcon">🏆</div><h2 id="modalTitle">Geschafft!</h2><p id="modalText"></p><button class="btn" onclick="closeModal()">Weiter</button></div></div>
+<script>
+const letters=[['А','a'],['К','k'],['М','m'],['О','o'],['Т','t'],['Е','e / je'],['В','w'],['Н','n'],['Р','r'],['С','s'],['И','i'],['У','u'],['П','p'],['Л','l'],['Д','d'],['Б','b'],['Г','g'],['З','weiches s']];
+const vocab=[['Привет','Hallo'],['Пока','Tschüss'],['Да','ja'],['Нет','nein'],['Я','ich'],['Я хочу','ich will'],['Я иду','ich gehe'],['Пойдём','gehen wir'],['Или','oder'],['И','und'],['В','in'],['Парк','Park'],['Кино','Kino'],['Метро','Metro'],['Касса','Kasse'],['Мост','Brücke'],['Кот','Kater'],['Клоун','Clown'],['Нос','Nase'],['Мак','Mohn'],['Танк','Panzer'],['Сок','Saft'],['Квас','Kwas'],['Компот','Kompott'],['Суп','Suppe'],['Салат','Salat'],['Рис','Reis'],['Торт','Torte'],['Ананас','Ananas'],['Попкорн','Popcorn'],['Доктор','Doktor'],['Банан','Banane'],['Гитара','Gitarre'],['Зоопарк','Zoo'],['Банк','Bank'],['Газ','Gas'],['Диван','Sofa'],['Зебра','Zebra'],['Где','wo'],['На','auf']];
+const grammar=[['Кот','der Kater'],['В парке клоун.','Im Park ist ein Clown.'],['Кот в парке.','Der Kater ist im Park.'],['в парк','in den Park'],['в кино','ins Kino'],['в парке','im Park'],['Я хочу сок.','Ich will Saft.'],['Я иду в парк.','Ich gehe in den Park.'],['Я хочу суп.','Ich will Suppe.'],['Где зебра?','Wo ist das Zebra?'],['В зоопарке.','Im Zoo.'],['В банке.','In der Bank.'],['На диване.','Auf dem Sofa.']];
+const levelData=[
+['🔤','Buchstaben-Bucht','Die 18 Zeichen aus deinem Heft.','letters'],
+['📚','Wörter-Wiese','Deine ersten Alltagswörter.','vocab1'],
+['🧠','Wortschatz-Wald','Essen, Orte und Dinge.','vocab2'],
+['🕵️','Satz-Schloss','Verstehe erste Sätze.','sentences'],
+['🧭','Wo-oder-Wohin-Gebirge','Ortsangaben unterscheiden.','cases'],
+['👑','Champion-Arena','Die große Wiederholung.','mix']];
+const bosses=[{at:5,name:'Buchstaben-Drache',icon:'🐉',reward:'Drachenbezwinger-Abzeichen',emoji:'🐲'},{at:10,name:'Wortschatz-Wächter',reward:'Wortschatz-Meister-Abzeichen',emoji:'📚'},{at:15,name:'Satz-Sphinx',reward:'Satz-Sphinx-Abzeichen',emoji:'🧩'},{at:20,name:'Kyrillischer Titan',reward:'Titanen-Abzeichen',emoji:'⚔️'}];
+const goods=[['🎨','Goldener Pinguin','Ein glänzendes Sammler-Zertifikat.',180],['🌌','Kosmischer Lernmeister','Ein seltenes Weltraum-Abzeichen.',450],['👑','Krone der Кириллица','Die legendäre Akademie-Krone.',900],['💎','Kristall-Pinguin','Ein epischer Kristall-Award.',1600],['🏰','Meister der Sprachburg','Die ultimative Trophäe.',2800],['🐉','Drachen-Sammler','Ein mythisches Drachen-Siegel.',4200]];
+let data=JSON.parse(localStorage.getItem('kirillicaAcademy')||'{}');
+data={coins:0,xp:0,done:[],owned:[],achievements:[],high:0,...data};
+let mode='level',levelIndex=0,questions=[],qi=0,score=0,run=0,answered=false,liveBoss=null,questionPool=[];
+function save(){localStorage.setItem('kirillicaAcademy',JSON.stringify(data));renderAll()}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function pairs(arr){return arr.map(([a,b])=>({q:a,p:'Was bedeutet das auf Deutsch?',c:b,opts:shuffle([b,...shuffle(arr.filter(x=>x[1]!==b).map(x=>x[1])).slice(0,3)])}))}
+function makeSet(type){
+ let q=[];
+ if(type==='letters')q=letters.map(([a,b])=>({q:a,p:'Welcher Laut passt zu diesem Buchstaben?',c:b,opts:shuffle([b,...shuffle(letters.filter(x=>x[1]!==b).map(x=>x[1])).slice(0,3)])}));
+ if(type==='vocab1')q=pairs(vocab.slice(0,30));
+ if(type==='vocab2')q=pairs(vocab.slice(30));
+ if(type==='sentences')q=pairs(grammar.filter(x=>/[ .?]/.test(x[0])));
+ if(type==='cases'){let a=[['в парк','Wohin? In den Park'],['в парке','Wo? Im Park'],['в кино','Wohin? Ins Kino'],['в кино','Wo? Im Kino'],['в банке','Wo? In der Bank'],['на диване','Wo? Auf dem Sofa'],['в зоопарке','Wo? Im Zoo']];q=a.map(([x,y])=>({q:x,p:'Welche Angabe passt?',c:y,opts:shuffle([y,...shuffle(a.filter(z=>z[1]!==y).map(z=>z[1])).slice(0,3)])}))}
+ if(type==='mix')q=[...makeSet('letters'),...makeSet('vocab1'),...pairs(grammar)];
+ return shuffle(q);
+}
+function renderAll(){document.getElementById('coins').textContent=data.coins;document.getElementById('xp').textContent=data.xp;document.getElementById('shopCoins').textContent=data.coins;document.getElementById('completed').textContent=`${data.done.length} / 6 gemeistert`;document.getElementById('highscore').textContent=data.high;document.getElementById('bestRun').textContent=data.high;
+ document.getElementById('levelMap').innerHTML=levelData.map((l,i)=>{let locked=i>0&&!data.done.includes(i-1),done=data.done.includes(i);return `<button class="level ${done?'done':''} ${locked?'locked':''}" ${locked?'disabled':''} onclick="startLevel(${i})"><span class="status">${done?'✅':locked?'🔒':'⭐'}</span><span class="ico">${l[0]}</span><b>${i+1}. ${l[1]}</b><small>${done?'Abgeschlossen':l[2]}</small></button>`}).join('');
+ document.getElementById('shopGrid').innerHTML=goods.map((g,i)=>{let owned=data.owned.includes(i);return `<div class="shop-item"><div class="art">${g[0]}</div><h3>${g[1]}</h3><p>${g[2]}</p><div class="price">🪙 ${g[3].toLocaleString('de-DE')}</div><button class="btn ${owned?'soft':'gold'}" ${owned?'':'onclick="buy('+i+')"'}>${owned?'✓ Gekauft':data.coins>=g[3]?'Freischalten':'Noch sparen'}</button></div>`}).join('');
+ document.getElementById('achievements').innerHTML=data.achievements.length?data.achievements.map(a=>`<div class="reward"><div class="art">${a.e}</div><div><b>${a.n}</b><p>${a.d}</p></div></div>`).join(''):'<div class="empty">Noch keine Abzeichen. Besiege deinen ersten Zwischenboss!</div>';
+ document.getElementById('owned').innerHTML=data.owned.length?data.owned.map(i=>`<div class="reward"><div class="art">${goods[i][0]}</div><div style="flex:1"><b>${goods[i][1]}</b><p>Gekauft · Sammlerstück</p></div><button class="btn soft" onclick="downloadCert(${i})">⬇ Download</button></div>`).join(''):'<div class="empty">Dein Shop-Regal ist noch leer. Verdiene Münzen im Endlos-Modus.</div>';
+}
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.getElementById(id).classList.add('active');}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function startLevel(i){levelIndex=i;mode='level';questions=makeSet(levelData[i][3]).slice(0,10);qi=0;score=0;liveBoss=null;showTab('game');document.getElementById('bossBanner').style.display='none';renderQuestion()}
+function startEndless(){mode='endless';run=0;qi=0;score=0;liveBoss=null;questionPool=shuffle([...makeSet('letters'),...makeSet('vocab1'),...makeSet('vocab2'),...makeSet('sentences'),...makeSet('cases')]);questions=questionPool;showTab('game');renderQuestion()}
+function renderQuestion(){answered=false;let q=questions[qi%questions.length];document.getElementById('modeTag').textContent=mode==='endless'?'♾️ ENDLOS · SERIE '+run:'LEVEL '+(levelIndex+1);document.getElementById('counter').textContent=mode==='endless'?'Frage '+(run+1):`Frage ${qi+1} / ${questions.length}`;document.getElementById('gameBar').style.width=mode==='endless'?Math.min(100,(run%20)/20*100)+'%':(qi/questions.length*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('prompt').textContent=q.p;document.getElementById('feedback').textContent='';document.getElementById('next').disabled=true;document.getElementById('next').textContent=mode==='endless'?'Weiter →':qi===questions.length-1?'Ergebnis →':'Weiter →';
+ document.getElementById('answers').innerHTML=q.opts.map(o=>`<button class="answer">${o}</button>`).join('');document.querySelectorAll('.answer').forEach(b=>b.addEventListener('click',()=>answer(b,q)));
+ let boss=mode==='endless'?bosses.find(x=>x.at===run+1):null;document.getElementById('bossBanner').style.display=boss?'flex':'none';if(boss){liveBoss=boss;document.getElementById('bossName').textContent='ZWISCHENBOSS: '+boss.name}
+}
+function answer(btn,q){if(answered)return;answered=true;let ok=btn.textContent===q.c;document.querySelectorAll('.answer').forEach(b=>{b.disabled=true;if(b.textContent===q.c)b.classList.add('good')});if(ok){btn.classList.add('good');document.getElementById('feedback').textContent='Richtig! +10 XP · +3 Münzen';document.getElementById('feedback').style.color='#169b72';data.xp+=10;data.coins+=3;score++;if(mode==='endless')run++;if(liveBoss){grantBoss(liveBoss);liveBoss=null}}
+ else{btn.classList.add('bad');document.getElementById('feedback').textContent='Fast! Richtig wäre: '+q.c;document.getElementById('feedback').style.color='#d44c69'}
+ if(mode==='endless'&&ok&&run>0&&run%5===0){data.coins+=10;toast('🔥 Serienbonus: +10 Münzen!')}
+ document.getElementById('next').disabled=false;save()}
+function nextQuestion(){if(!answered)return;if(mode==='endless'){if(document.getElementById('feedback').textContent.startsWith('Fast!')){endEndless();return}qi++;if(qi%questions.length===0)questions=shuffle([...questions]);renderQuestion()}else{if(qi<questions.length-1){qi++;renderQuestion()}else finishLevel()}}
+function finishLevel(){let pct=Math.round(score/questions.length*100),pass=pct>=60;if(pass&&!data.done.includes(levelIndex)){data.done.push(levelIndex);data.coins+=35;data.achievements.push({e:'🏅',n:levelData[levelIndex][1]+' gemeistert',d:'Level-Belohnung: +35 Münzen'});toast('Level geschafft! +35 Münzen')}else if(pass)toast('Gut trainiert!');else toast('Noch nicht ganz — versuch es erneut!');save();showTab('world')}
+function grantBoss(b){data.coins+=75;data.achievements.push({e:b.emoji,n:b.reward,d:'Zwischenboss besiegt · +75 Münzen'});showModal(b.emoji,'Zwischenboss besiegt!',`Du hast ${b.name} bezwungen und ${b.reward} sowie 75 Münzen erhalten!`)}
+function endEndless(){let old=data.high;if(run>old){data.high=run;data.coins+=50;data.achievements.push({e:'🏆',n:'Neuer persönlicher Highscore',d:`Neuer Rekord: ${run} richtige Antworten · +50 Münzen`});showModal('🏆','NEUER HIGHSCORE!',`Du hast deinen alten Rekord (${old}) geschlagen! Dein neuer Rekord: ${run}. Du erhältst 50 Münzen!`)}else{showModal('💪','Lauf beendet',`Du hast ${run} richtige Antworten geschafft. Dein Highscore bleibt bei ${old}. Schlage ihn beim nächsten Lauf und erhalte 50 Münzen!`)}save();showTab('endless')}
+function leaveGame(){if(mode==='endless'){endEndless()}else showTab('world')}
+function buy(i){let g=goods[i];if(data.owned.includes(i))return;if(data.coins<g[3]){toast('Noch nicht genug Münzen — weiter trainieren!');return}data.coins-=g[3];data.owned.push(i);save();showModal(g[0],'Belohnung freigeschaltet!',`${g[1]} gehört jetzt dir. Du kannst es in deiner Sammlung herunterladen.`)}
+function downloadCert(i){let g=goods[i];let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#416fe4"/><stop offset="1" stop-color="#8c68e9"/></linearGradient></defs><rect width="1200" height="800" rx="50" fill="#f3f6ff"/><rect x="35" y="35" width="1130" height="730" rx="40" fill="url(#bg)"/><rect x="65" y="65" width="1070" height="670" rx="28" fill="none" stroke="#ffe18b" stroke-width="5"/><text x="600" y="190" font-family="Arial" font-size="38" fill="#ffe18b" text-anchor="middle" font-weight="bold">КИРИЛЛИЦА АКАДЕМИЯ</text><text x="600" y="360" font-family="Arial" font-size="100" text-anchor="middle">${g[0]}</text><text x="600" y="465" font-family="Arial" font-size="54" fill="white" text-anchor="middle" font-weight="bold">${g[1]}</text><text x="600" y="540" font-family="Arial" font-size="28" fill="#e5eaff" text-anchor="middle">OFFIZIELLES SAMMLER-ABZEICHEN</text><text x="600" y="660" font-family="Arial" font-size="24" fill="#ffe18b" text-anchor="middle">VERDIENT MIT FLEISS, WISSEN UND AUSDAUER</text></svg>`;let blob=new Blob([svg],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='belohnung-'+i+'.svg';a.click();URL.revokeObjectURL(url)}
+function showModal(icon,title,txt){document.getElementById('modalIcon').textContent=icon;document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=txt;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+let toastTimer;function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
+renderAll();
+</script></body></html>
