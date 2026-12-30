@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Russisch Lernarena</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f33;--panel2:#1a2a43;--ink:#f4f7fb;--muted:#a9b8cb;--blue:#5ca8ff;--gold:#ffd166;--green:#57d6a0;--red:#ff667d;--line:#2b3c55}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#23466d 0,#101d31 40%,var(--bg) 78%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:750;color:#071321;background:var(--blue);transition:.16s transform,.16s filter}button:hover{filter:brightness(1.1);transform:translateY(-2px)}button:active{transform:translateY(0)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#263b57;color:var(--ink);border:1px solid #3a5270}.gold{background:var(--gold)}.green{background:var(--green)}.danger{background:var(--red)}
+.wrap{max-width:1120px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#76c2ff,#2457a5);display:grid;place-items:center;color:#fff;font-size:23px;font-weight:900;box-shadow:0 8px 25px #347bd455}.brand h1{font-size:clamp(20px,4vw,28px);margin:0}.brand small{color:var(--muted)}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#14243a;border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--gold);font-weight:800}
+.layout{display:grid;grid-template-columns: minmax(0,1.55fr) minmax(260px,.8fr);gap:18px}.panel{background:linear-gradient(160deg,#17263d,#111c2e);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 50px #0003}.hero{padding:26px;background:linear-gradient(120deg,#1c3e64,#17243b 70%);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff12;border-radius:50%;right:-65px;top:-95px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}.eyebrow{color:#8ec7ff;text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:900}.hero h2{font-size:clamp(25px,5vw,39px);line-height:1.08;margin:8px 0}.hero p{color:#c3d1e2;max-width:580px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.mode{background:#1b2c45;border:1px solid #36506e;border-radius:14px;padding:15px;text-align:left;color:var(--ink)}.mode strong{display:block;font-size:15px;margin-bottom:5px}.mode span{color:var(--muted);font-size:12px;font-weight:500}.mode .glyph{font-size:23px;color:var(--gold);margin-bottom:8px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.section-title h3{margin:0}.muted{color:var(--muted)}.boss{display:flex;align-items:center;gap:14px}.monster{width:90px;height:90px;border-radius:24px;background:linear-gradient(145deg,#a84f6d,#542b54);position:relative;display:grid;place-items:center;flex:none;box-shadow:inset 0 -8px 0 #0002;transition:.15s}.monster:before,.monster:after{content:"";position:absolute;top:31px;width:9px;height:14px;background:#fff;border-radius:50%}.monster:before{left:25px}.monster:after{right:25px}.monster i{position:absolute;width:28px;height:9px;border-bottom:4px solid #fff;border-radius:50%;bottom:23px}.monster.hit{animation:hit .28s ease;background:#ff4e58;filter:brightness(1.4)}@keyframes hit{0%{transform:translateX(0) scale(1)}25%{transform:translateX(-7px) rotate(-5deg)}50%{transform:translateX(7px) rotate(5deg)}100%{transform:none}}.health{height:10px;background:#304157;border-radius:20px;overflow:hidden;margin:8px 0}.health b{height:100%;display:block;background:linear-gradient(90deg,#ff647b,#ffad70);width:100%;transition:width .25s}.boss-info{flex:1}.boss-info strong{font-size:16px}.boss-info small{color:var(--muted)}
+.quiz{margin-top:18px;min-height:340px}.quiz-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.progress{height:6px;background:#2a3c55;border-radius:9px;margin:12px 0 24px;overflow:hidden}.progress b{display:block;height:100%;background:var(--blue);width:0;transition:width .2s}.prompt{text-align:center;font-size:clamp(19px,3vw,25px);font-weight:800;margin:18px 0}.bigletter{font-size:clamp(65px,12vw,105px);font-weight:900;line-height:1.1;color:#fff;text-shadow:0 6px 25px #5ca8ff55;margin:5px}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:620px;margin:20px auto}.answer{background:#20334e;border:1px solid #3b5573;color:var(--ink);min-height:54px}.answer.correct{background:#145b4c;border-color:var(--green)}.answer.wrong{background:#642b3b;border-color:var(--red)}.feedback{text-align:center;min-height:26px;font-weight:800}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.side-stack{display:grid;gap:18px}.letter-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.letter{background:#20334e;border:1px solid #344d6b;border-radius:9px;padding:9px 3px;text-align:center;font-size:19px;font-weight:850}.letter.done{border-color:#4cbb91;background:#153b3a}.shop-item{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:12px 0}.shop-item:first-of-type{border-top:0}.shop-item small{display:block;color:var(--muted)}.shop-item button{padding:8px 11px;font-size:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e8f4ff;color:#10243b;padding:12px 18px;border-radius:12px;font-weight:800;box-shadow:0 8px 35px #0005;z-index:5}.footer{text-align:center;color:#7f91a9;font-size:12px;padding:20px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.modes{grid-template-columns:1fr}.mode{display:flex;align-items:center;gap:12px}.mode .glyph{margin:0}.top{align-items:flex-start;flex-direction:column}.stats{width:100%}.panel{padding:16px}.letter-grid{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="mark">Я</div><div><h1>Russisch Lernarena</h1><small>Dein Training. Dein Fortschritt.</small></div></div>
+ <div class="stats"><div class="stat">✦ <span id="xp">0</span> XP</div><div class="stat">◈ <span id="coins">0</span> Münzen</div><div class="stat">♛ <span id="best">0</span> Bestwert</div></div>
+</header>
+<section class="panel hero" id="home">
+ <div class="eyebrow">Trainingszentrum · Kyrillisch</div>
+ <h2>Bereit für die nächste Runde?</h2>
+ <p>Trainiere deine 30 bekannten Buchstaben, festige Vokabeln und Grammatik und stelle dich im Endlosmodus immer stärkeren Gegnern.</p>
+ <div class="modes">
+  <button class="mode" onclick="startMode('letters')"><span class="glyph">АБВ</span><span><strong>Buchstaben-Arena</strong><span>Nur deine 30 Buchstaben üben</span></span></button>
+  <button class="mode" onclick="startMode('endless')"><span class="glyph">∞</span><span><strong>Endlosmodus</strong><span>Buchstaben, Wörter und Grammatik</span></span></button>
+  <button class="mode" onclick="showShop()"><span class="glyph">◇</span><span><strong>Shop</strong><span>Verdiente Münzen ausgeben</span></span></button>
+ </div>
+</section>
+<div class="layout" style="margin-top:18px">
+ <main class="panel quiz" id="game">
+  <div class="section-title"><h3 id="modeTitle">Deine Lernarena</h3><button class="secondary" onclick="goHome()">Zurück</button></div>
+  <div id="welcome" class="muted">Wähle oben einen Modus, um zu starten. Deine Fortschritte werden automatisch auf diesem Gerät gespeichert.</div>
+  <div id="play" class="hidden">
+   <div class="quiz-head"><span id="roundLabel">Runde 1</span><span id="streakLabel">Serie: 0</span></div>
+   <div class="progress"><b id="roundProgress"></b></div>
+   <div class="prompt" id="prompt"></div>
+   <div class="answers" id="answers"></div>
+   <div class="feedback" id="feedback" aria-live="polite"></div>
+   <div class="actions"><button id="nextBtn" class="gold hidden" onclick="nextQuestion()">Weiter</button><button id="skipBtn" class="secondary" onclick="nextQuestion()">Überspringen</button></div>
+  </div>
+  <div id="shopView" class="hidden"></div>
+ </main>
+ <aside class="side-stack">
+  <section class="panel">
+   <div class="section-title"><h3>Boss-Arena</h3><span class="muted" id="bossLevel">Stufe 1</span></div>
+   <div class="boss"><div class="monster" id="monster"><i></i></div><div class="boss-info"><strong id="bossName">Der Buchstabenwächter</strong><small id="bossHpText">100 / 100 LP</small><div class="health"><b id="bossHp"></b></div><small>Richtige Antworten verursachen Schaden.</small></div></div>
+  </section>
+  <section class="panel">
+   <div class="section-title"><h3>Buchstabenwissen</h3><span class="muted">30 / 33</span></div>
+   <div class="letter-grid" id="letterGrid"></div>
+   <p class="muted" style="font-size:12px;margin:12px 0 0">Ausgelassen: Ю, Ь und Ъ – die kommen erst später dazu.</p>
+  </section>
+  <section class="panel">
+   <div class="section-title"><h3>Dein Fortschritt</h3></div>
+   <div style="display:flex;justify-content:space-between"><span class="muted">Richtig beantwortet</span><strong id="correctCount">0</strong></div>
+   <div class="progress"><b id="correctBar"></b></div>
+   <div style="display:flex;justify-content:space-between"><span class="muted">Längste Serie</span><strong id="bestStreak">0</strong></div>
+  </section>
+ </aside>
+</div>
+<div class="footer">Russisch Lernarena · Offline spielbar · Fortschritt bleibt lokal in deinem Browser</div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const letters=[
+['А','a'],['Б','b'],['В','w / v'],['Г','g'],['Д','d'],['Е','je / e'],['Ё','jo'],['Ж','zh'],['З','s (stimmhaft)'],['И','i'],['Й','j'],['К','k'],['Л','l'],['М','m'],['Н','n'],['О','o'],['П','p'],['Р','r'],['С','s'],['Т','t'],['У','u'],['Ф','f'],['Х','ch'],['Ц','z'],['Ч','tsch'],['Ш','sch'],['Щ','schtsch'],['Ы','ы-Laut'],['Э','ä / e'],['Я','ja']
+];
+const vocab=[
+['Привет','Hallo'],['Пока','Tschüss'],['Да','Ja'],['Нет','Nein'],['Я','Ich'],['Я хочу','Ich will'],['Я иду','Ich gehe'],['Пойдём','Gehen wir'],['Или','Oder'],['И','Und'],['В','In'],['Парк','Park'],['Кино','Kino'],['Метро','Metro'],['Касса','Kasse'],['Мост','Brücke'],['Кот','Kater'],['Клоун','Clown'],['Нос','Nase'],['Мак','Mohn'],['Танк','Panzer'],['Сок','Saft'],['Квас','Kwas'],['Компот','Kompott'],['Суп','Suppe'],['Салат','Salat'],['Рис','Reis'],['Торт','Torte'],['Ананас','Ananas'],['Попкорн','Popcorn'],['Доктор','Doktor'],['Банан','Banane'],['Гитара','Gitarre'],['Зоопарк','Zoo'],['Банк','Bank'],['Газ','Gas'],['Диван','Sofa'],['Зебра','Zebra'],['Где','Wo'],['На','Auf']
+];
+const grammar=[
+['Was ist richtig?','Im Russischen gibt es in der Gegenwart normalerweise kein ausgesprochenes „ist“.','Das ist ein Park. → Это парк.'],
+['Wohin gehst du?','Я иду в парк.','Ich gehe in den Park.'],
+['Wo ist das Zebra?','В зоопарке.','Im Zoo.'],
+['Wo liegt das Buch?','На диване.','Auf dem Sofa.'],
+['Was bedeutet „в“?','In / nach (je nach Zusammenhang).','в парк = in den Park (Wohin?)'],
+['Was bedeutet „на“?','Auf / an (je nach Zusammenhang).','на диване = auf dem Sofa (Wo?)'],
+['Was ist „Я хочу сок“?','Ich will Saft.','Я хочу + Sache'],
+['Welche Form passt zu „Wo?“','в парке / в банке / в зоопарке','Ortsangaben bekommen oft -е.']
+];
+let save={xp:0,coins:0,best:0,correct:0,total:0,bestStreak:0,owned:[],equipped:'default'};
+try{save={...save,...JSON.parse(localStorage.getItem('russianArenaSave')||'{}')}}catch(e){}
+let mode=null,round=0,streak=0,question=null,answered=false,bossMax=100,bossHp=100,bossLevel=1,sessionScore=0;
+function persist(){localStorage.setItem('russianArenaSave',JSON.stringify(save));renderStats()}
+function renderStats(){document.getElementById('xp').textContent=save.xp;document.getElementById('coins').textContent=save.coins;document.getElementById('best').textContent=save.best;document.getElementById('correctCount').textContent=save.correct;document.getElementById('bestStreak').textContent=save.bestStreak;document.getElementById('correctBar').style.width=(save.total?Math.min(100,save.correct/save.total*100):0)+'%'}
+function drawLetters(){document.getElementById('letterGrid').innerHTML=letters.map(([l])=>`<div class="letter">${l}</div>`).join('')}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),1800)}
+function sound(ok){try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:180;o.type='sine';g.gain.value=.045;o.start();o.stop(c.currentTime+.12)}catch(e){}}
+function startMode(m){mode=m;round=0;streak=0;sessionScore=0;bossLevel=1;bossMax=100;bossHp=100;document.getElementById('welcome').classList.add('hidden');document.getElementById('shopView').classList.add('hidden');document.getElementById('play').classList.remove('hidden');document.getElementById('modeTitle').textContent=m==='letters'?'Buchstaben-Arena':'Endlosmodus';document.getElementById('skipBtn').classList.remove('hidden');setBoss();nextQuestion()}
+function goHome(){mode=null;document.getElementById('play').classList.add('hidden');document.getElementById('shopView').classList.add('hidden');document.getElementById('welcome').classList.remove('hidden');document.getElementById('modeTitle').textContent='Deine Lernarena'}
+function setBoss(){document.getElementById('bossLevel').textContent='Stufe '+bossLevel;document.getElementById('bossName').textContent=['Der Buchstabenwächter','Der Vokabelkoloss','Der Grammatikdrache','Der Meister der Arena'][Math.min(3,bossLevel-1)];document.getElementById('bossHp').style.width=(bossHp/bossMax*100)+'%';document.getElementById('bossHpText').textContent=bossHp+' / '+bossMax+' LP'}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function makeQuestion(){
+ let type=mode==='letters'?'letter':pick(['letter','vocab','vocab','grammar','spell']);
+ if(type==='letter'){let x=pick(letters),opts=[x[1]];while(opts.length<4){let z=pick(letters)[1];if(!opts.includes(z))opts.push(z)}return{prompt:`Welchen Laut hat dieser Buchstabe?`,big:x[0],opts:shuffle(opts),correct:x[1],explain:`${x[0]} wird ungefähr wie „${x[1]}“ gesprochen.`}}
+ if(type==='vocab'){let x=pick(vocab),direction=Math.random()<.5;let correct=direction?x[1]:x[0],opts=[correct];while(opts.length<4){let z=direction?pick(vocab)[1]:pick(vocab)[0];if(!opts.includes(z))opts.push(z)}return{prompt:direction?'Was bedeutet dieses russische Wort?':'Wie heißt das auf Russisch?',big:direction?x[0]:x[1],opts:shuffle(opts),correct,explain:`${x[0]} = ${x[1]}`}}
+ if(type==='grammar'){let x=pick(grammar);return{prompt:x[0],big:x[1],opts:shuffle([x[2],...grammar.filter(y=>y!==x).slice(0,3).map(y=>y[2])]),correct:x[2],explain:x[2]}}
+ let x=pick(vocab);return{prompt:'Wähle die richtige russische Schreibweise.',big:x[1],opts:shuffle([x[0],...vocab.filter(y=>y!==x).sort(()=>Math.random()-.5).slice(0,3).map(y=>y[0])]),correct:x[0],explain:`${x[1]} = ${x[0]}`}
+}
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function nextQuestion(){if(!mode)return;answered=false;round++;question=makeQuestion();document.getElementById('roundLabel').textContent='Aufgabe '+round;document.getElementById('streakLabel').textContent='Serie: '+streak;document.getElementById('roundProgress').style.width=((round%10)*10)+'%';document.getElementById('prompt').innerHTML=question.prompt+(question.big?`<div class="bigletter">${question.big}</div>`:'');document.getElementById('feedback').textContent='';document.getElementById('feedback').className='feedback';document.getElementById('nextBtn').classList.add('hidden');document.getElementById('answers').innerHTML=question.opts.map((o,i)=>`<button class="answer" data-answer="${encodeURIComponent(o)}">${o}</button>`).join('');document.querySelectorAll('.answer').forEach(b=>b.addEventListener('click',()=>answer(decodeURIComponent(b.dataset.answer),b)))}
+function answer(value,btn){if(answered)return;answered=true;save.total++;let good=value===question.correct;document.querySelectorAll('.answer').forEach(b=>{let v=decodeURIComponent(b.dataset.answer);if(v===question.correct)b.classList.add('correct');else if(b===btn)b.classList.add('wrong');b.disabled=true});let fb=document.getElementById('feedback');if(good){streak++;sessionScore++;save.correct++;save.xp+=10;save.coins+=3;bossHp=Math.max(0,bossHp-20);fb.textContent='Richtig! '+question.explain;fb.className='feedback good';let mon=document.getElementById('monster');mon.classList.remove('hit');void mon.offsetWidth;mon.classList.add('hit');if(bossHp===0){bossLevel++;bossMax+=20;bossHp=bossMax;save.coins+=15;save.xp+=30;toast('Boss besiegt! +15 Münzen');}}else{streak=0;fb.textContent='Noch nicht. '+question.explain;fb.className='feedback bad';}save.bestStreak=Math.max(save.bestStreak,streak);save.best=Math.max(save.best,sessionScore);persist();setBoss();sound(good);document.getElementById('streakLabel').textContent='Serie: '+streak;document.getElementById('nextBtn').classList.remove('hidden');document.getElementById('skipBtn').classList.add('hidden')}
+function showShop(){mode=null;document.getElementById('welcome').classList.add('hidden');document.getElementById('play').classList.add('hidden');document.getElementById('shopView').classList.remove('hidden');document.getElementById('modeTitle').textContent='Arena-Shop';let items=[['default','Standard-Arena','Kostenlos',0],['ice','Eis-Arena','Kühle blaue Arena und eisiger Wächter',30],['gold','Gold-Arena','Goldene Arena und goldener Wächter',60],['forest','Wald-Arena','Grüne Arena und smaragdgrüner Wächter',90]];document.getElementById('shopView').innerHTML='<p class="muted">Kosmetische Designs verändern direkt das Aussehen deiner Arena und deines Bosses.</p>'+items.map(([id,n,d,c])=>`<div class="shop-item"><div><strong>${n}</strong><small>${d}</small></div><button class="${save.equipped===id?'green':'secondary'}" onclick="buyItem('${id}',${c})">${save.equipped===id?'Aktiv':save.owned.includes(id)||id==='default'?'Anlegen':c+' ◈'}</button></div>`).join('')+'<div class="actions"><button class="secondary" onclick="goHome()">Zurück zur Arena</button></div>'}
+function buyItem(id,cost){if(save.equipped===id)return;if(id!=='default'&&!save.owned.includes(id)){if(save.coins<cost){toast('Nicht genug Münzen');return}save.coins-=cost;save.owned.push(id)}save.equipped=id;let colors={default:['#a84f6d','#542b54'],ice:['#5ab8d9','#225a8a'],gold:['#d8a83f','#76501d'],forest:['#4bb58a','#1d5947']};let c=colors[id];document.getElementById('monster').style.background=`linear-gradient(145deg,${c[0]},${c[1]})`;persist();showShop();toast('Design angelegt')}
+function nextQuestion(){if(!mode)return;document.getElementById('skipBtn').classList.remove('hidden');answered=false;round++;question=makeQuestion();document.getElementById('roundLabel').textContent='Aufgabe '+round;document.getElementById('streakLabel').textContent='Serie: '+streak;document.getElementById('roundProgress').style.width=((round%10)*10)+'%';document.getElementById('prompt').innerHTML=question.prompt+(question.big?`<div class="bigletter">${question.big}</div>`:'');document.getElementById('feedback').textContent='';document.getElementById('feedback').className='feedback';document.getElementById('nextBtn').classList.add('hidden');document.getElementById('answers').innerHTML=question.opts.map(o=>`<button class="answer" data-answer="${encodeURIComponent(o)}">${o}</button>`).join('');document.querySelectorAll('.answer').forEach(b=>b.addEventListener('click',()=>answer(decodeURIComponent(b.dataset.answer),b)))}
+drawLetters();renderStats();setBoss();
+</script>
+</body></html>
